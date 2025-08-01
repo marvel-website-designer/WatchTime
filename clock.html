@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Watch Time</title>
+    <style>
+        body {
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .js-container {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(12px);
+        border-radius: 16px;
+        padding: 40px 60px;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        text-align: center;
+        transition: all 0.3s ease;
+        }
+
+        .js-container p {
+        color: #ffffff;
+        font-size: 2.5rem;
+        margin: 0;
+        font-weight: bold;
+        letter-spacing: 2px;
+        text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+        animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+        0% {
+            transform: scale(1);
+            opacity: 0.85;
+        }
+        50% {
+            transform: scale(1.03);
+            opacity: 1;
+        }
+        100% {
+            transform: scale(1);
+            opacity: 0.85;
+        }
+        }
+
+
+    </style>
+  </head>
+  <body>
+    <!-- Include Day.js and React -->
+        <script src="https://unpkg.com/dayjs@1/dayjs.min.js"></script>
+        <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+        <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+        <div class="js-container">
+        <div class="tick-marks"></div>
+        </div>
+
+        <script type="text/javascript">
+        const container = document.querySelector('.js-container');
+        const root = ReactDOM.createRoot(container);
+
+        const renderTime = () => {
+            const paragraph = React.createElement('p', null, `${dayjs().format('HH:mm:ss')}`);
+            root.render(paragraph);
+        };
+
+        renderTime();
+        setInterval(renderTime, 1000);
+        </script>
+
+  </body>
+</html>
